@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-EM+V7mjpElkiUAvTm/QjqNgdLZYiID1agBTbA0pIOfE='; script-src-attr 'none'; style-src 'sha256-yni/30SrMEKfP1vQwxn4sUTX9BKJWW2rVszhhRG9dw0='; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-lCC63DCXOgkD7gfrrrW0vKBHHReYxFJShgfpWa90jdw='; script-src-attr 'none'; style-src 'sha256-UiwD/TuPti6vZZUs64BMqmkus2S9evcICuQ2d/ru8Es='; style-src-attr 'none'">
 <title>Begindows • Bay Station</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23000080%22%2F%3E%3Cpath%20d%3D%22m7%2010%206%206-6%206m9-1h9%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#89f2dc;--edge:#b4d8ff35;--muted:#b4c6dd;--mono:Consolas,'Liberation Mono',monospace}
 body{margin:0;background:#102347;color:#f4f8ff;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
 .sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-header,.brand,.bar,.bottom,#win,.dock,nav,#line,#help,#quiz{display:flex;align-items:center;gap:8px}
+header,.brand,.bar,.bottom,#win,.dock,nav,#help,#quiz{display:flex;align-items:center;gap:8px}
 header{background:#07142ccc;border-bottom:1px solid var(--edge);padding:11px 4vw}
 .brand{font-weight:700;font-size:19px;letter-spacing:-.5px}
 .station,b,#number{letter-spacing:1.6px;font-size:11px;font-weight:700;color:var(--mint)}
@@ -49,13 +49,18 @@ progress::-webkit-progress-value{background:var(--mint)}
 #terminal,#console{display:flex;flex-direction:column;background:#070f20}
 #console{flex:1}
 #scroll{padding:20px;overflow:auto;height:clamp(320px,45vh,620px);flex:auto;cursor:text}
-#prompt,pre,input,textarea{font:15px/1.6 var(--mono)}
-#prompt{overflow-wrap:anywhere;max-width:68%}
+#line,pre,input,textarea{font:15px/1.6 var(--mono)}
+#prompt{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:12}
 #aliases{font-size:13px;color:var(--mint);margin:10px 0}
 #tip,#example,dialog pre{color:#b0d8ff}
 input{min-width:0;flex:1;background:none;border:none;padding:0;outline:none!important;caret-color:var(--mint)}
-#line:focus-within{border-bottom:1px solid #80efd733}
+#input{
+ display:block;width:100%;min-width:0;min-height:1.6em;font:inherit;
+ background:none;color:inherit;caret-color:var(--mint);padding:0;margin:0;border:none;
+ outline:none;resize:none;field-sizing:content;white-space:pre-wrap;
+ overflow-wrap:anywhere;word-break:break-all;overflow:auto
+}
 .bottom{border-top:1px solid var(--edge);border-bottom:none;color:var(--muted);font-size:13px}
 #win{margin-top:14px;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -73,9 +78,7 @@ main{max-width:600px;margin:12px auto}
 .station{display:none}
 nav,.dock{margin:12px auto}
 #scroll{height:235px;padding:14px}
-#prompt,input,textarea{font-size:16px}
-#prompt{max-width:none}
-#line{flex-wrap:wrap}
+#line,input,textarea{font-size:16px}
 input{min-width:125px}
 button{padding:10px}
 .bar{padding:8px;gap:5px}
@@ -255,7 +258,7 @@ body:not([data-theme=bay]) .sky{display:none}
  .touchKeys button{flex:1;padding:6px}
  #desk button,#desk .bar button,#desk #chips button,#desk #quiz button{min-height:44px}
  #desk .bar button{min-width:44px;padding:6px 9px}
- #input{font-size:16px}
+ #line{font-size:16px}
 }
 @media(max-width:820px){
  #desk main{width:96%;margin-top:10px}
@@ -276,8 +279,6 @@ body:not([data-theme=bay]) .sky{display:none}
  #desk .notice button{padding:5px 10px;min-width:44px}
  #congrats{font-size:14px;text-align:center;flex-basis:100%}
  #scroll{height:clamp(156px,35dvh,300px);padding:12px}
- #line{display:block}
- #input{width:100%;display:block}
  #desk .touchKeys button{padding:4px}
  #desk .reference article{overscroll-behavior:auto}
 }
@@ -301,8 +302,6 @@ body:not([data-theme=bay]) .sky{display:none}
 @media(max-width:820px){
  #desk #library .bar button{padding:6px}
  #desk #terminal .bar{gap:4px}
- #desk #input{min-width:0}
- #desk #prompt{max-width:100%;display:block}
  #desk .reference{min-width:0;max-width:100%}
  #desk .station{display:none}
  #desk #lessonContent{padding:15px}
@@ -650,7 +649,7 @@ body:not([data-theme=bay]) .sky{display:none}
 <section class="window" id="terminal">
 <div class="bar"><span id="shell"></span><button id="classicTerminal" aria-pressed="false" aria-label="Classic terminal colors" title="Classic terminal colors">Classic</button><button id="shortcuts" aria-haspopup="dialog">Shortcuts</button><button id="restart">Restart</button><button class="movePanel" id="terminalUp" aria-label="Move terminal up">↑</button><button class="movePanel" id="terminalDown" aria-label="Move terminal down">↓</button><button id="minTerminal" aria-label="Minimize terminal">—</button></div>
 <div id="console">
-<div id="scroll"><pre id="log" role="log"></pre><div id="line"><label id="prompt" for="input"></label><input id="input" enterkeyhint="go" autocorrect="off" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>
+<div id="scroll"><pre id="log" role="log"></pre><div id="line"><label id="prompt" for="input"></label><textarea rows="1" wrap="soft" id="input" enterkeyhint="go" autocorrect="off" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></textarea></div></div>
 <div class="touchKeys" aria-label="Terminal keys"><button id="touchTab">Tab</button><button id="older" aria-label="Older command">↑</button><button id="newer" aria-label="Newer command">↓</button><button id="slash" aria-label="Backslash">\</button><button id="pipeKey" aria-label="Pipe">|</button></div>
 <details id="inspect" hidden>
 <summary id="inspectTitle">Explore this command</summary>
@@ -2481,6 +2480,7 @@ function completeTab(e){
  e.preventDefault()
  input.value=w.draft=value
  input.setSelectionRange(pos,pos)
+ fitCommand()
  historyIndex=w.history.length
  $('feedback').textContent=items.length===1?'Completed • Enter to run':(cycle.index+1)+' of '+items.length+' • Tab cycles, Esc ends completion'
  if(items.length===1)cycle=null
@@ -3473,6 +3473,74 @@ function syntaxHelp(mode,id){
  return hints[id]
 }
 
+// A soft wrap never becomes part of the command. Some phone keyboards
+// send a line break via beforeinput without dispatching an Enter key.
+function setupCommandWrap(field,viewport,submit){
+ field.onbeforeinput=e=>{
+  if(!e.isComposing&&(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')){
+   e.preventDefault()
+   submit()
+  }
+ }
+ const nativeSizing=globalThis.CSS?.supports('field-sizing','content')
+ // An inline prompt can have several fragments after a long directory path.
+ // Share its final row with the full-width textarea. Only the first row of
+ // editable text gets an indent, so wrapped rows start at the left margin.
+ const prompt=field.previousElementSibling
+ let inline=false
+ function syncPrompt(){
+  // A draft taller than the terminal scrolls inside the textarea.
+  // Keep the prompt from covering later rows, including after Home or End.
+  prompt.style.visibility=inline&&!field.hidden&&field.scrollTop>1?'hidden':''
+ }
+ field.onscroll=syncPrompt
+ function alignPrompt(){
+  const rows=prompt.getClientRects()
+  const last=rows[rows.length-1]
+  const width=last?last.right-field.getBoundingClientRect().left:0
+  const style=getComputedStyle(field)
+  // Leave space for a separator and the caret. If the prompt fills its
+  // last row, the command starts at column one on the next row.
+  inline=width>0&&width+1.25*parseFloat(style.fontSize)<=field.clientWidth
+  field.style.textIndent=inline?'calc('+width+'px + 1ch)':''
+  field.style.marginTop=inline?'-'+style.lineHeight:''
+ }
+ function fit(){
+  // Flatten pasted lines without running them or moving the caret to the end.
+  if(field.value.includes('\n')){
+   const {selectionStart,selectionEnd}=field
+   field.value=field.value.replace(/\n/g,' ')
+   field.setSelectionRange(selectionStart,selectionEnd)
+  }
+  if(field.hidden){syncPrompt();return}
+  if(!field.clientWidth)return
+  alignPrompt()
+  if(!nativeSizing){
+   const top=field.scrollTop
+   field.style.height='auto'
+   field.style.height=field.scrollHeight+'px'
+   field.scrollTop=top
+  }
+  if(field.selectionStart===field.value.length)field.scrollTop=field.scrollHeight
+  syncPrompt()
+  if(document.activeElement===field)viewport.scrollTop=viewport.scrollHeight
+ }
+ function resize(){
+  if(!viewport.clientHeight)return
+  const style=getComputedStyle(viewport)
+  const room=viewport.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)
+  field.style.maxHeight=Math.max(32,Math.floor(room))+'px'
+  fit()
+ }
+ if(globalThis.ResizeObserver){
+  const observer=new ResizeObserver(resize)
+  observer.observe(viewport)
+  observer.observe(field)
+ }else addEventListener('resize',resize)
+ resize()
+ return fit
+}
+
 const $=id=>document.getElementById(id)
 const courses={cmd:course('cmd'),ps:course('ps')}
 const key='begindows.bay.1'
@@ -3503,6 +3571,7 @@ function save(){
 function workspace(){return {state:fresh(),log:'',history:[],source:'',draft:''}}
 let mode,track,list,mission,w,historyIndex,draft
 const input=$('input')
+const fitCommand=setupCommandWrap(input,$('scroll'),run)
 function el(tag,text,parent=$('page')){
  const e=document.createElement(tag)
  e.textContent=text
@@ -3541,6 +3610,7 @@ function update(){
  $('help').hidden=false
  $('log').textContent=w.log
  $('prompt').textContent=(mode==='ps'?'PS ':'')+w.state.cwd+'>'
+ fitCommand()
  $('scroll').scrollTop=$('scroll').scrollHeight
  save()
 }
@@ -3677,7 +3747,7 @@ function run(){
 }
 $('run').onclick=run
 $('scroll').onclick=()=>{if(!window.getSelection().toString())input.focus()}
-input.oninput=()=>{cycle=null;w.draft=input.value;historyIndex=w.history.length;save()}
+input.oninput=()=>{fitCommand();cycle=null;w.draft=input.value;historyIndex=w.history.length;save()}
 input.onkeydown=e=>{
  if(e.isComposing)return
  if(e.key==='Tab'){completeTab(e);return}
@@ -3686,15 +3756,23 @@ input.onkeydown=e=>{
   $('feedback').textContent='Simulator • Fictional data only'
  }
  if(e.key==='Enter'){e.preventDefault();run();return}
- if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+ if(!e.shiftKey&&(e.key==='Home'||e.key==='End')){
+  e.preventDefault()
+  const pos=e.key==='Home'?0:input.value.length
+  input.setSelectionRange(pos,pos)
+  input.scrollTop=pos?input.scrollHeight:0
+ }
+ if(!e.shiftKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
   e.preventDefault()
   if(historyIndex===w.history.length)draft=input.value
   historyIndex=Math.max(0,Math.min(w.history.length,historyIndex+(e.key==='ArrowUp'?-1:1)))
   input.value=w.history[historyIndex]??draft
   input.setSelectionRange(input.value.length,input.value.length)
+  fitCommand()
  }
  if(e.ctrlKey&&e.key==='c'&&input.selectionStart===input.selectionEnd&&!globalThis.getSelection?.()?.toString()){
   input.value=w.draft=''
+  fitCommand()
   historyIndex=w.history.length
   save()
  }
