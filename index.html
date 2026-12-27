@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-n9n2NeV1YJXvJgJQtc+C9VgtLfrT/u4echpVxMCmWbE='; script-src-attr 'none'; style-src 'sha256-Sx2G8Nh5+7NMSnMxN1qrwJkH7bGanM6JzMEbfSXqNeY='; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-4jN1CtFIDq3esFXxi0v1vtRTMe++bMruYVOYQFW8DiE='; script-src-attr 'none'; style-src 'sha256-VKSJ/Zq9QAlS8qIW0krMqeKyvLJP8Y3/kZk4dAJJ3HQ='; style-src-attr 'none'">
 <title>Begindows • Bay Station</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23000080%22%2F%3E%3Cpath%20d%3D%22m7%2010%206%206-6%206m9-1h9%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -540,6 +540,48 @@ body:not([data-theme=bay]) .sky{display:none}
  .desktopTile.topGrip.leftGrip>.bar{padding-left:22px!important}
 }
 
+.backHome{display:inline-flex;align-items:center;white-space:nowrap;font:600 14px/1.35 system-ui;text-decoration:none;color:inherit;padding:8px 10px;border:1px solid var(--edge);border-radius:8px}
+.backHome:hover{background:#ffffff20;text-decoration:underline}
+[data-theme=classic] .backHome{background:var(--face);border:0;border-radius:0;box-shadow:var(--out);color:#111;font-weight:400}
+#desk .dock button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:13px}
+.dock svg,#welcome dt svg{width:24px;height:24px;flex:none;color:var(--mint)}
+#desk .dock button svg{height:22px}
+#welcome{width:min(630px,96vw);font-size:15px}
+#welcome .bar{z-index:1}
+#welcome article{padding:16px 22px}
+#welcomeTitle{font-size:23px;margin:0 0 4px}
+#welcome dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;font-size:14px}
+#welcome dt,#welcome label,#welcome footer{display:flex;align-items:center;gap:9px}
+#welcome dt{font-weight:600}
+#welcome dd{margin:0}
+#welcome .firstSteps{border-left:3px solid var(--mint);padding:8px 12px;background:#0001}
+#welcome footer{justify-content:space-between;padding:12px 22px;border-top:1px solid var(--edge);flex-wrap:wrap}
+#welcome label{min-height:40px;cursor:pointer}
+#hideIntro{flex:none;width:18px;height:18px;accent-color:var(--mint)}
+#hideIntro:focus-visible{outline:2px solid var(--mint)!important;outline-offset:3px}
+@media(min-width:821px) and (max-width:1000px){
+ #desk header{gap:5px;padding-inline:8px;flex-wrap:wrap}
+ #desk header button,#desk .backHome{padding:7px}
+}
+@media(max-width:820px){
+ #desk .backHome{min-height:44px;font-size:13px}
+ #desk .dock button{font-size:12px;line-height:1.15}
+ #desk .dock{align-items:stretch}
+}
+@media(max-width:520px){
+ #desk header{display:grid;grid-template-columns:1fr auto auto}
+ #desk header .brand{grid-column:1/3}
+ #desk header .backHome{grid-row:2;grid-column:1;justify-self:start}
+ #desk header .machineStatus{grid-column:3;grid-row:1}
+ #desk header .machineStatus span:nth-child(2){display:none}
+ #desk header #intro{grid-row:2;grid-column:2}
+ #desk header #themeButton{grid-row:2;grid-column:3}
+ #welcome dl{grid-template-columns:1fr;gap:4px}
+ #welcome dd{margin:0 0 8px 33px}
+ #welcome article,#welcome footer{padding:12px 14px}
+ #welcome footer{justify-content:center}
+}
+
 </style>
 </head>
 <body id="desk" data-theme="classic">
@@ -560,6 +602,7 @@ body:not([data-theme=bay]) .sky{display:none}
 <path fill="#0e1a39" d="M0 788l82 27 288 47 120 38H0zm1440-48-161 74-380 86h541z"/>
 </svg>
 <header><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7be6da"/><path d="m7 10 6 6-6 6m9-1h9" stroke="#0b2241" fill="none" stroke-width="3"/></svg>Begindows</div><span class="station">BAY STATION</span>
+<a class="backHome" href="https://shellquest.org/" aria-label="Back to ShellQuest">← ShellQuest</a>
 <button id="intro" aria-haspopup="dialog">Intro</button>
 <button id="themeButton" aria-haspopup="dialog">Theme</button><details id="layoutMenu">
 <summary>Desktop Layout</summary>
@@ -654,10 +697,34 @@ body:not([data-theme=bay]) .sky{display:none}
 <article id="compareContent"></article></section>
 </div></div>
 <div class="dock" role="group" aria-label="Taskbar">
-<button id="showTerminal">Terminal</button><button id="map">Missions</button><button id="guide" aria-controls="guideWindow" aria-expanded="false">Command guide</button><button id="compare" aria-controls="compareWindow" aria-expanded="false">Shell Comparison</button><button id="files">Files</button><button id="practice">Practice Range</button>
+<button id="showTerminal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3z M6 9l3 3-3 3m6 0h5"/></svg>Terminal</button>
+<button id="map"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h15v16H4V5h1 M9 3h6v4H9z M8 12l2 2 5-5 M8 17h8"/></svg>Missions</button>
+<button id="guide" aria-controls="guideWindow" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Command guide</button>
+<button id="compare" aria-controls="compareWindow" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h17l-4-4m4 4-4 4 M21 17H4l4-4m-4 4 4 4"/></svg>Shell Comparison</button>
+<button id="files"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6V4h8l3 3h9v13H2V6 M2 10h20"/></svg>Files</button>
+<button id="practice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 1v3h3"/></svg>Practice Range</button>
 </div>
 <div id="tray"></div><div id="warning" role="alert"></div>
 </main>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+ <div class="bar"><strong>Bay Station</strong><button id="skipIntro" autofocus>Skip intro</button></div>
+ <article>
+  <h2 id="welcomeTitle">Welcome to Begindows, Rook!</h2>
+  <a href="https://shellquest.org/">← Back to ShellQuest</a>
+  <p>Choose Command Prompt or PowerShell. Both start from the basics and save your progress in this browser.</p>
+  <dl><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3z M6 9l3 3-3 3m6 0h5"/></svg>Terminal</dt><dd>Type a command and press Enter or tap Run.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h15v16H4V5h1 M9 3h6v4H9z M8 12l2 2 5-5 M8 17h8"/></svg>Missions</dt><dd>Choose a mission or return to your current objectives.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Command guide</dt><dd>Look up syntax, examples and shortcuts.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h17l-4-4m4 4-4 4 M21 17H4l4-4m-4 4 4 4"/></svg>Shell Comparison</dt><dd>Compare Command Prompt and PowerShell commands side by side.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6V4h8l3 3h9v13H2V6 M2 10h20"/></svg>Files</dt><dd>Browse folders and preview your training files.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 1v3h3"/></svg>Practice Range</dt><dd>Extra practice challenges are coming soon.</dd></dl>
+  <p class="firstSteps">Check your objectives in <strong>Mission control</strong>. Follow the <strong>Field Guide</strong> to try examples. <span id="firstTip">In Mission 01, select the part of the prompt that names your folder.</span></p>
+  <small>Simulated Windows 11. Use fictional data only. ShellQuest is independent of Microsoft.</small>
+ </article>
+ <small id="introWarning" role="status" hidden>Couldn’t save the intro preference in this browser.</small>
+ <footer><label><input type="checkbox" id="hideIntro">Don’t show again</label><button class="primary" id="enterMission"></button></footer>
+</dialog>
+
 <dialog id="modal" aria-labelledby="heading"><div class="bar"><h2 id="heading"></h2><button id="minDialog" aria-label="Minimize window">—</button><button id="close">Close ×</button></div><article id="page"></article></dialog>
 <script>
 'use strict'
@@ -3420,7 +3487,7 @@ try{
 }
 function save(){
  if(!saveEnabled)return
- try{localStorage.setItem(key,JSON.stringify(profile));$('warning').textContent=''}
+ try{localStorage.setItem(key,JSON.stringify(profile));$('warning').textContent='';return true}
  catch{$('warning').textContent='Save failed. Keep this tab open to retain this session.'}
 }
 function workspace(){return {state:fresh(),log:'',history:[],source:'',draft:''}}
@@ -3611,13 +3678,39 @@ input.onkeydown=e=>{
  }
 
 }
-$('intro').onclick=()=>{
- modal('Welcome to Bay Station')
- el('p','Learn Windows 11 commands in a simulated desktop. Choose either track. Start by selecting a prompt part, then type commands in the terminal. Enter runs a line. ↑ recalls it. Tab completes a command or path. Press it again to cycle matches, Shift+Tab to reverse, or Esc to stop cycling.')
- el('p','Open Missions to jump anywhere. Follow the Field Guide one step at a time. Its examples start in a separate practice workspace. Complete the objectives in Mission control using the terminal or the interactive prompt. Open Command guide to look up syntax. Use the taskbar to return to a window. Shortcuts lists the terminal keys. Each mission starts fresh and resumes separately. Select a suggested command for help. Choose Hint for a clue, then Show syntax help for an example. Both are free. After completion, solutions are free too. Use the bottom dock to restore minimized panels. Browser saves are local. Use fictional data only.')
- el('p','This preview teaches a limited command set. Nothing runs on your computer. Begindows is an independent ShellQuest project, unaffiliated with Microsoft.')
- el('a','← Back to ShellQuest').href='https://shellquest.org/'
+function setupWelcome(){
+ const dialog=$('welcome'),hide=$('hideIntro')
+ function show(){
+  $('firstTip').hidden=mission.id!=='prompt'
+  $('enterMission').textContent='Go to mission '+String(list.indexOf(mission)+1).padStart(2,'0')+' →'
+  dialog.showModal()
+  dialog.scrollTop=0
+ }
+ hide.checked=profile.hideIntro===true
+ hide.onchange=()=>{
+  profile.hideIntro=hide.checked
+  if(!save()){
+   hide.checked=profile.hideIntro=false
+   $('introWarning').hidden=false
+  }
+ }
+ $('intro').onclick=show
+ $('skipIntro').onclick=()=>dialog.close()
+ $('enterMission').onclick=()=>{
+  dialog.close()
+  const first=mission.id==='prompt'
+  const panel=$(first?'field':'lesson')
+  panel.hidden=false
+  if(first)foldGuide(false)
+  arrangePanels()
+  // Focus the selected window so it comes forward in free-floating mode.
+  const target=first?$('quiz').children[0]:$('missionMap')
+  target.focus({preventScroll:true})
+  target.scrollIntoView?.({block:'nearest'})
+ }
+ if(!hide.checked)show()
 }
+
 // Read the captured trace only. Selecting a stage must never repeat a file operation.
 function exploreChoices(id,note,choices){
  const group=$(id)
@@ -3723,6 +3816,7 @@ desktop()
 setupTeaching()
 setupWorkspace()
 select(profile.mode)
+setupWelcome()
 
 // Each offline app bundles its own copy. Keep desktop preferences independent
 // from mobile ordering and campaign saves. Only the three main tiles participate.
