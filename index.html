@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-4jN1CtFIDq3esFXxi0v1vtRTMe++bMruYVOYQFW8DiE='; script-src-attr 'none'; style-src 'sha256-VKSJ/Zq9QAlS8qIW0krMqeKyvLJP8Y3/kZk4dAJJ3HQ='; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src data:; script-src 'sha256-EM+V7mjpElkiUAvTm/QjqNgdLZYiID1agBTbA0pIOfE='; script-src-attr 'none'; style-src 'sha256-yni/30SrMEKfP1vQwxn4sUTX9BKJWW2rVszhhRG9dw0='; style-src-attr 'none'">
 <title>Begindows • Bay Station</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23000080%22%2F%3E%3Cpath%20d%3D%22m7%2010%206%206-6%206m9-1h9%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E">
 <style>*{box-sizing:border-box}
@@ -340,6 +340,16 @@ body:not([data-theme=bay]) .sky{display:none}
 }
 #desk[data-theme=samurai] #console{background:rgb(0 0 0 / 93%)}
 
+/* Console-only override. Keep the title bar, command explorer and editor in the desktop theme. */
+#scroll[data-classic=cmd]{--paper:#000;--output:#c0c0c0;--typing:var(--output)}
+#scroll[data-classic=ps]{--paper:#012456;--output:#ccc;--typing:#f9f1a5}
+#desk #scroll:is([data-classic=cmd],[data-classic=ps]){
+ background:var(--paper);color:var(--output);color-scheme:dark
+}
+#desk #scroll:is([data-classic=cmd],[data-classic=ps]) :is(#log,#prompt){color:var(--output)}
+#desk #scroll:is([data-classic=cmd],[data-classic=ps]) #input{color:var(--typing);caret-color:currentColor}
+#classicTerminal[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+
 #workbench{display:flex;flex-direction:column;gap:14px;min-width:0}
 #desk #panels{align-items:start;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:16px}
 #desk #panels:has(>#lesson[hidden]){grid-template-columns:minmax(0,1fr)}
@@ -411,7 +421,6 @@ body:not([data-theme=bay]) .sky{display:none}
  #desk #panels .bar{flex-wrap:wrap;gap:4px}
  #desk #panels .bar h2{font-size:16px}
  #desk #panels #terminal .bar button{flex:none}
- #desk #panels #terminal .bar #shell{flex-basis:100%}
  #desk #panels #terminal .bar .movePanel:first-of-type{margin-left:auto}
  #desk .stepRow button,#desk #help button,#desk #prediction button{min-height:44px;padding:6px 10px}
  #desk #workbench #scroll{height:clamp(170px,34dvh,310px)}
@@ -427,7 +436,8 @@ body:not([data-theme=bay]) .sky{display:none}
 @media(max-width:850px){
  #desk #sampleParts button,#desk .movePanel{min-height:44px}
  #desk #panels .bar .movePanel{min-width:44px}
- #desk #panels #terminal .bar #shell{flex:1 0 100%}
+ #desk #panels #terminal .bar #shell{flex:1 0 calc(100% - 96px)}
+ #desk #panels #terminal .bar #classicTerminal{width:92px}
  #desk #panels #terminal .bar #terminalUp{margin-left:auto}
 }
 
@@ -638,7 +648,7 @@ body:not([data-theme=bay]) .sky{display:none}
 
 <div id="workbench">
 <section class="window" id="terminal">
-<div class="bar"><span id="shell"></span><button id="shortcuts" aria-haspopup="dialog">Shortcuts</button><button id="restart">Restart</button><button class="movePanel" id="terminalUp" aria-label="Move terminal up">↑</button><button class="movePanel" id="terminalDown" aria-label="Move terminal down">↓</button><button id="minTerminal" aria-label="Minimize terminal">—</button></div>
+<div class="bar"><span id="shell"></span><button id="classicTerminal" aria-pressed="false" aria-label="Classic terminal colors" title="Classic terminal colors">Classic</button><button id="shortcuts" aria-haspopup="dialog">Shortcuts</button><button id="restart">Restart</button><button class="movePanel" id="terminalUp" aria-label="Move terminal up">↑</button><button class="movePanel" id="terminalDown" aria-label="Move terminal down">↓</button><button id="minTerminal" aria-label="Minimize terminal">—</button></div>
 <div id="console">
 <div id="scroll"><pre id="log" role="log"></pre><div id="line"><label id="prompt" for="input"></label><input id="input" enterkeyhint="go" autocorrect="off" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>
 <div class="touchKeys" aria-label="Terminal keys"><button id="touchTab">Tab</button><button id="older" aria-label="Older command">↑</button><button id="newer" aria-label="Newer command">↓</button><button id="slash" aria-label="Backslash">\</button><button id="pipeKey" aria-label="Pipe">|</button></div>
@@ -3543,6 +3553,17 @@ function complete(){
  }
  update()
 }
+function syncTerminalColors(){
+ const classic=track.classicTerminal===true
+ $('scroll').setAttribute('data-classic',classic?mode:'off')
+ $('classicTerminal').setAttribute('aria-pressed',String(classic))
+ $('classicTerminal').title=classic?'Restore desktop theme colors':mode==='cmd'?'Classic Command Prompt • gray on black':'Classic PowerShell • yellow input on blue'
+}
+$('classicTerminal').onclick=()=>{
+ track.classicTerminal=track.classicTerminal!==true
+ syncTerminalColors()
+ save()
+}
 function select(m,id){
  cycle=null
  $('modal').close()
@@ -3551,6 +3572,7 @@ function select(m,id){
  mode=profile.mode=m
  syncGuide()
  track=profile[m]
+ syncTerminalColors()
  list=courses[m]
  mission=list.find(l=>l.id===(id||track.current))||list[0]
  track.current=mission.id
